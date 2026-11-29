@@ -1,0 +1,30 @@
+{
+  "name": "clean-markdown-url-extractor-mcp",
+  "version": "1.0.0",
+  "description": "MCP-ready single-URL HTML to Clean Markdown & Metadata extractor returning < 8KB structured JSON in < 3s.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "markdown",
+    "extractor",
+    "ai-agent",
+    "n8n"
+  ],
+  "author": "Do Anh Tuan (ATA Flow)",
+  "license": "MIT",
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

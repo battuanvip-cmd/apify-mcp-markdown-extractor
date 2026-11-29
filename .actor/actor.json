@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "clean-markdown-url-extractor-mcp",
+  "title": "Clean Markdown & Metadata URL Extractor (MCP-Ready)",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md"
+}

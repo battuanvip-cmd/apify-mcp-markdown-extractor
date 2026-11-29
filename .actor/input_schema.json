@@ -1,0 +1,39 @@
+{
+  "title": "Clean Markdown & Metadata Single-URL Extractor Input",
+  "description": "Extract clean GitHub-Flavored Markdown and structured metadata from a single public URL in < 3s (< 8KB JSON output, MCP-ready).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "url": {
+      "title": "Target URL",
+      "type": "string",
+      "description": "Public HTTP or HTTPS web page URL to convert into clean Markdown and metadata.",
+      "editor": "textfield",
+      "prefill": "https://example.com"
+    },
+    "maxChars": {
+      "title": "Max Markdown Characters",
+      "type": "integer",
+      "description": "Maximum Markdown character budget before safe truncation (total JSON output always remains under 8KB).",
+      "default": 5500,
+      "minimum": 500,
+      "maximum": 6800,
+      "editor": "number"
+    },
+    "includeHeadings": {
+      "title": "Include Headings Outline",
+      "type": "boolean",
+      "description": "Include up to 15 H1-H3 headings in the structured JSON output.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeLinks": {
+      "title": "Include Top Outbound Links",
+      "type": "boolean",
+      "description": "Include up to 10 deduplicated links discovered inside the main content.",
+      "default": false,
+      "editor": "checkbox"
+    }
+  },
+  "required": ["url"]
+}
