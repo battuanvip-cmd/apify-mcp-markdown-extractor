@@ -1,0 +1,253 @@
+{
+  "name": "Extract Clean Markdown & SEO Metadata from Any URL (Apify MCP)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Apify Clean Markdown MCP\nCreate a Custom Auth credential (`httpTemplatedCustomAuth`) with header `Authorization: Bearer {{api_key}}` using your free Apify API token.",
+        "height": 220,
+        "width": 320,
+        "color": 4
+      },
+      "id": "cc2d354a-06d8-42e8-a12f-141c2bd99e6f",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [176, -80]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "formTitle": "Clean Markdown & Metadata Extractor",
+        "formDescription": "Convert any public URL into < 8KB structured Markdown & SEO metadata via Apify MCP Actor.",
+        "responseMode": "onReceived",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Target URL",
+              "fieldType": "text",
+              "placeholder": "https://example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Max Characters",
+              "fieldType": "number",
+              "defaultValue": "5500",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Include Headings",
+              "fieldType": "dropdown",
+              "defaultValue": "Yes",
+              "fieldOptions": {
+                "values": [
+                  { "option": "Yes" },
+                  { "option": "No" }
+                ]
+              },
+              "requiredField": false
+            }
+          ]
+        }
+      },
+      "id": "47d4f885-7089-4062-9855-52a30df5a49a",
+      "name": "Submit URL to Extract",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [0, 144]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/anhtuananh~clean-markdown-url-extractor-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { url: $(\"Submit URL to Extract\").item.json[\"Target URL\"], maxChars: Number($(\"Submit URL to Extract\").item.json[\"Max Characters\"] || 5500), includeHeadings: $(\"Submit URL to Extract\").item.json[\"Include Headings\"] !== \"No\", includeLinks: false } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "97ac790e-683c-42f7-8847-7956f8691f02",
+      "name": "Run Apify Markdown Extractor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [240, 144],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-ok-md",
+              "leftValue": "={{ Boolean($(\"Run Apify Markdown Extractor\").item.json.ok && $(\"Run Apify Markdown Extractor\").item.json.markdown) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "348673dc-f125-4434-882d-09d8802a2ace",
+      "name": "Extraction Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [480, 64]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-title",
+              "name": "title",
+              "value": "={{ $(\"Run Apify Markdown Extractor\").item.json.title || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "out-url",
+              "name": "url",
+              "value": "={{ $(\"Run Apify Markdown Extractor\").item.json.url || $(\"Submit URL to Extract\").item.json[\"Target URL\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "out-words",
+              "name": "wordCount",
+              "value": "={{ Number($(\"Run Apify Markdown Extractor\").item.json.wordCount || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "out-headings",
+              "name": "headings",
+              "value": "={{ $(\"Run Apify Markdown Extractor\").item.json.headings || [] }}",
+              "type": "array"
+            },
+            {
+              "id": "out-md",
+              "name": "markdown",
+              "value": "={{ $(\"Run Apify Markdown Extractor\").item.json.markdown || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "out-ts",
+              "name": "extractedAt",
+              "value": "={{ $(\"Run Apify Markdown Extractor\").item.json.extractedAt || DateTime.now().toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "ec664da9-82ee-4f85-8c13-3f853b20be82",
+      "name": "Format Clean Markdown Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [720, 0]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "err-status",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "err-url",
+              "name": "sourceUrl",
+              "value": "={{ $(\"Submit URL to Extract\").item.json[\"Target URL\"] || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "err-msg",
+              "name": "errorMessage",
+              "value": "={{ $json.error?.message || $json.message || \"Extraction failed\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "a64d05ce-7c19-45bc-8637-6c5760e5f870",
+      "name": "Format Error Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [720, 224]
+    }
+  ],
+  "connections": {
+    "Submit URL to Extract": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Markdown Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Markdown Extractor": {
+      "main": [
+        [
+          {
+            "node": "Extraction Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Error Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraction Succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Format Clean Markdown Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Error Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

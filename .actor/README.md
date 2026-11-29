@@ -69,7 +69,7 @@ Point any MCP-compatible client (Claude Desktop, Cursor, Windsurf, OpenAI Agents
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?actors=AnhTuanAnh/clean-markdown-url-extractor-mcp"
+      "url": "https://mcp.apify.com/?actors=anhtuananh/clean-markdown-url-extractor-mcp"
     }
   }
 }
@@ -80,7 +80,7 @@ Point any MCP-compatible client (Claude Desktop, Cursor, Windsurf, OpenAI Agents
 ## Connect via n8n (`HTTP Request` or Apify Node)
 
 1. Use an **HTTP Request** node (`POST`) pointing to:
-   `https://api.apify.com/v2/acts/AnhTuanAnh~clean-markdown-url-extractor-mcp/run-sync-get-dataset-items`
+   `https://api.apify.com/v2/acts/anhtuananh~clean-markdown-url-extractor-mcp/run-sync-get-dataset-items`
 2. Authenticate using n8n's built-in **Bearer Auth** credential with your Apify API token.
 3. Pass `{ "url": "{{ $json.targetUrl }}", "maxChars": 5500 }` in the JSON body.
 
