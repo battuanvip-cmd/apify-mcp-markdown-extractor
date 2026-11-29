@@ -88,7 +88,7 @@ Point any MCP-compatible client (Claude Desktop, Cursor, Windsurf, OpenAI Agents
 
 ## Pricing (Pay-Per-Event)
 
-- **`url-extracted`**: **`$0.005 USD`** per extracted URL item (transparent single-event pricing — you only pay when a URL record is pushed).
+- **`url-extracted`**: **`$0.002 USD`** per extracted URL item (`$2.00 / 1,000` extracted URLs — transparent Pay-Per-Event pricing where you only pay when a URL record is pushed).
 
 ---
 
