@@ -1,0 +1,167 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "title": "Success",
+        "description": "Whether the target URL was fetched and extracted successfully.",
+        "example": true
+      },
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "Final resolved HTTP/HTTPS URL that was extracted.",
+        "example": "https://example.com"
+      },
+      "canonicalUrl": {
+        "type": "string",
+        "title": "Canonical URL",
+        "description": "Canonical URL declared on the page, or the final URL if absent.",
+        "example": "https://example.com"
+      },
+      "title": {
+        "type": "string",
+        "title": "Page Title",
+        "description": "Extracted OpenGraph title, HTML title, or primary H1 heading.",
+        "example": "Example Domain"
+      },
+      "description": {
+        "type": "string",
+        "title": "Meta Description",
+        "description": "Extracted meta description or OpenGraph description.",
+        "example": "Structured clean Markdown summary."
+      },
+      "author": {
+        "type": "string",
+        "title": "Author",
+        "description": "Page or article author metadata if present."
+      },
+      "publishedAt": {
+        "type": "string",
+        "title": "Published At",
+        "description": "ISO timestamp or publication date metadata if present."
+      },
+      "language": {
+        "type": "string",
+        "title": "Language",
+        "description": "HTML lang attribute value (defaults to 'en').",
+        "example": "en"
+      },
+      "wordCount": {
+        "type": "integer",
+        "title": "Word Count",
+        "description": "Word count of the extracted main content before truncation.",
+        "example": 420
+      },
+      "readingTimeMin": {
+        "type": "integer",
+        "title": "Reading Time (min)",
+        "description": "Estimated reading time in minutes at 220 words per minute.",
+        "example": 2
+      },
+      "headings": {
+        "type": "array",
+        "title": "Headings Outline",
+        "description": "Up to 15 deduplicated H1-H3 headings found in the main content.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "links": {
+        "type": "array",
+        "title": "Outbound Links",
+        "description": "Up to 10 deduplicated absolute links found in the main content when includeLinks is enabled.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        }
+      },
+      "markdown": {
+        "type": "string",
+        "title": "Clean Markdown",
+        "description": "Boilerplate-stripped GitHub-Flavored Markdown content bounded to keep total JSON under 8KB."
+      },
+      "truncated": {
+        "type": "boolean",
+        "title": "Truncated",
+        "description": "True if the Markdown body was safely truncated to stay strictly below the 8KB JSON budget.",
+        "example": false
+      },
+      "byteSize": {
+        "type": "integer",
+        "title": "JSON Byte Size",
+        "description": "Exact serialized UTF-8 JSON size of the item in bytes (< 8192).",
+        "example": 3240
+      },
+      "elapsedMs": {
+        "type": "integer",
+        "title": "Elapsed (ms)",
+        "description": "Total fetch and extraction time in milliseconds.",
+        "example": 350
+      },
+      "extractedAt": {
+        "type": "string",
+        "title": "Extracted At",
+        "description": "UTC ISO-8601 timestamp when extraction completed."
+      },
+      "errorCode": {
+        "type": "string",
+        "title": "Error Code",
+        "description": "Machine-readable error code present only when ok is false."
+      },
+      "message": {
+        "type": "string",
+        "title": "Error Message",
+        "description": "Human-readable error details present only when ok is false."
+      }
+    },
+    "required": ["ok", "url", "byteSize", "elapsedMs", "extractedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["ok", "title", "url", "wordCount", "byteSize", "elapsedMs", "markdown"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ok": {
+            "label": "OK",
+            "format": "boolean"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "byteSize": {
+            "label": "Bytes",
+            "format": "number"
+          },
+          "elapsedMs": {
+            "label": "Time (ms)",
+            "format": "number"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

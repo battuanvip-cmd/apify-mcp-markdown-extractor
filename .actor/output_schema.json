@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Clean Markdown & Metadata URL Extractor Output",
+  "description": "Structured GitHub-Flavored Markdown and SEO metadata extracted from a single public URL (< 8KB JSON, MCP-ready).",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Extracted Markdown & Metadata",
+      "description": "Default dataset containing the extracted Markdown document, headings outline, links, word count, and page metadata.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
